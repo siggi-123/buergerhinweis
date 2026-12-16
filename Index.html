@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BürgerHinweis – App-Prototyp</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --phone-bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-ink: #92400e;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #dbeafe 0%, var(--bg) 60%);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--phone-bg);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary) 0%, #134e4a 100%);
+      color: #ffffff;
+      padding: 18px 20px 16px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      white-space: nowrap;
+    }
+
+    .pill.live {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .step-tab {
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .step-tab.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .target-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .target-box strong {
+      color: var(--ink);
+    }
+
+    .test-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      margin-top: 12px;
+    }
+
+    .test-toggle label {
+      margin: 0;
+      color: var(--warn-ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .photo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+    }
+
+    .photo-preview {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f1f5f9;
+      min-height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mail-preview {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+    }
+
+    .mail-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .status-banner {
+      display: none;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .footer-nav .btn {
+      flex: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge">BH</div>
+          <div>
+            <h1>BürgerHinweis</h1>
+            <p>Ordnungswidrigkeiten &amp; Hindernisse melden</p>
+          </div>
+        </div>
+        <span id="modePill" class="pill">TESTMODUS</span>
+      </div>
+
+      <div class="stepper">
+        <button type="button" class="step-tab active" data-step="1" onclick="goStep(1)">1. Ort &amp; Ziel</button>
+        <button type="button" class="step-tab" data-step="2" onclick="goStep(2)">2. Vorfall</button>
+        <button type="button" class="step-tab" data-step="3" onclick="goStep(3)">3. E-Mail</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- SCHRITT 1 -->
+      <section id="step-1" class="card">
+        <h2 class="card-title">1. Gemeinde &amp; E-Mail-Ziel festlegen</h2>
+        <p class="card-sub">Gib Postleitzahl und Ort ein. Im Testmodus geht die E-Mail an deine eigene Adresse.</p>
+
+        <div class="grid-2">
+          <div>
+            <label for="plzInput">Postleitzahl</label>
+            <input id="plzInput" type="text" inputmode="numeric" maxlength="5" value="33818" oninput="updateTarget()" />
+          </div>
+          <div>
+            <label for="ortInput">Ort / Gemeinde</label>
+            <input id="ortInput" type="text" value="Leopoldshöhe" oninput="updateTarget()" />
+          </div>
+        </div>
+
+        <div class="quick-chips">
+          <button type="button" class="chip" onclick="setLocation('33818', 'Leopoldshöhe')">33818 Leopoldshöhe</button>
+          <button type="button" class="chip" onclick="setLocation('32756', 'Detmold')">32756 Detmold</button>
+          <button type="button" class="chip" onclick="setLocation('33602', 'Bielefeld')">33602 Bielefeld</button>
+        </div>
+
+        <div class="test-toggle">
+          <label for="testModeCheckbox">Testmodus aktiv (an eigene E-Mail senden)</label>
+          <input id="testModeCheckbox" type="checkbox" checked onchange="updateTarget()" />
+        </div>
+
+        <div id="testEmailGroup" style="margin-top: 10px;">
+          <label for="testEmailInput">Deine Test-E-Mail-Adresse</label>
+          <input id="testEmailInput" type="email" placeholder="dein.name@beispiel.de" oninput="updateTarget()" />
+        </div>
+
+        <div class="target-box" id="targetSummary"></div>
+
+        <div class="footer-nav" style="margin-top: 14px;">
+          <button type="button" class="btn btn-primary" onclick="goStep(2)">Weiter zum Vorfall →</button>
+        </div>
+      </section>
+
+      <!-- SCHRITT 2 -->
+      <section id="step-2" class="card hidden">
+        <h2 class="card-title">2. Hindernis &amp; Standort erfassen</h2>
+        <p class="card-sub">Wähle eine Kategorie, füge ein Foto hinzu und prüfe den Standort.</p>
+
+        <label for="kategorieSelect">Kategorie</label>
+        <select id="kategorieSelect" onchange="applyDefaultHint()">
+          <option value="Überstehende Hecke / Bewuchs auf Gehweg">Überstehende Hecke / Bewuchs auf Gehweg</option>
+          <option value="Mülltonne blockiert Gehweg">Mülltonne blockiert Gehweg</option>
+          <option value="Abgestellter E-Scooter im Weg">Abgestellter E-Scooter im Weg</option>
+          <option value="Sonstiger Hinweis / Hindernis">Sonstiger Hinweis / Hindernis</option>
+        </select>
+
+        <div style="margin-top: 12px;">
+          <label for="standortInput">Standort / Straße / Hausnummer</label>
+          <input id="standortInput" type="text" value="Hauptstraße 12 (Gehweg)" />
+          <div class="quick-chips">
+            <button type="button" class="chip" onclick="fillDemoGps()">GPS-Standort simulieren</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label>Foto aufnehmen oder auswählen</label>
+          <div class="photo-actions">
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('cameraInput').click()">
+              📷 Foto / Datei
+            </button>
+            <button type="button" class="btn btn-outline" onclick="useSamplePhoto()">
+              🌿 Beispielfoto (Hecke)
+            </button>
+          </div>
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" onchange="handleFileUpload(event)" />
+
+          <div class="photo-preview" id="photoPreview">
+            <div class="photo-placeholder">Noch kein Foto gewählt – nutze „Foto / Datei“ oder „Beispielfoto (Hecke)“.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label for="beschreibungInput">Kurzbeschreibung für das Ordnungsamt</label>
+          <textarea id="beschreibungInput">Gehweg durch überstehende Hecke stark eingeengt; Fußgänger und Kinderwagen müssen auf die Straße ausweichen.</textarea>
+          <div class="quick-chips">
+            <button type="button" class="chip" onclick="appendText(' Rollstuhlfahrer kommen nicht vorbei.')">+ Rollstuhl</button>
+            <button type="button" class="chip" onclick="appendText(' Bitte zeitnah prüfen und Rückschnitt veranlassen.')">+ Bitte um Prüfung</button>
+          </div>
+        </div>
+
+        <div class="footer-nav" style="margin-top: 14px;">
+          <button type="button" class="btn btn-secondary" onclick="goStep(1)">← Zurück</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(3)">E-Mail prüfen →</button>
+        </div>
+      </section>
+
+      <!-- SCHRITT 3 -->
+      <section id="step-3" class="card hidden">
+        <h2 class="card-title">3. E-Mail-Vorschau &amp; Versandtest</h2>
+        <p class="card-sub">So wird dein Hinweis als strukturierte E-Mail aufbereitet.</p>
+
+        <div class="mail-meta" id="mailMeta"></div>
+        <div class="mail-preview" id="mailBody"></div>
+
+        <div style="display: grid; gap: 8px; margin-top: 12px;">
+          <button type="button" class="btn btn-primary" onclick="simulateSend()">
+            ✉️ Test-Versand simulieren
+          </button>
+          <a id="mailtoLink" class="btn btn-outline" href="#">
+            📤 In Mail-App öffnen (mailto)
+          </a>
+          <button type="button" class="btn btn-secondary" onclick="copyEmailText()">
+            📋 E-Mail-Text kopieren
+          </button>
+        </div>
+
+        <div id="sendStatus" class="status-banner"></div>
+
+        <div class="footer-nav" style="margin-top: 14px;">
+          <button type="button" class="btn btn-secondary" onclick="goStep(2)">← Vorfall ändern</button>
+          <button type="button" class="btn btn-secondary" onclick="goStep(1)">Ort ändern</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let currentPhotoName = "Kein Foto ausgewählt";
+    let currentPhotoDataUrl = "";
+
+    function setLocation(plz, ort) {
+      document.getElementById("plzInput").value = plz;
+      document.getElementById("ortInput").value = ort;
+      updateTarget();
+    }
+
+    function getAmtName() {
+      const ort = (document.getElementById("ortInput").value || "").trim() || "Gemeinde";
+      return "Ordnungsamt " + ort;
+    }
+
+    function getDefaultAmtEmail() {
+      const ortSlug = ((document.getElementById("ortInput").value || "gemeinde").trim().toLowerCase())
+        .replace(/[^a-z0-9äöüß]+/g, "-")
+        .replace(/^-|-$/g, "");
+      return "ordnungsamt@" + (ortSlug || "gemeinde") + ".de";
+    }
+
+    function updateTarget() {
+      const plz = (document.getElementById("plzInput").value || "").trim() || "-----";
+      const ort = (document.getElementById("ortInput").value || "").trim() || "Ort nicht angegeben";
+      const isTest = document.getElementById("testModeCheckbox").checked;
+      const testEmail = (document.getElementById("testEmailInput").value || "").trim();
+      const pill = document.getElementById("modePill");
+      const testGroup = document.getElementById("testEmailGroup");
+      const summary = document.getElementById("targetSummary");
+
+      testGroup.classList.toggle("hidden", !isTest);
+
+      if (isTest) {
+        pill.textContent = "TESTMODUS";
+        pill.classList.remove("live");
+        const ziel = testEmail || "(noch keine Test-E-Mail eingetragen)";
+        summary.innerHTML =
+          "<strong>Zuordnung:</strong> " + escapeHtml(plz + " " + ort) + " → <strong>" + escapeHtml(getAmtName()) + "</strong><br>" +
+          "<strong>Reguläres Ziel:</strong> " + escapeHtml(getDefaultAmtEmail()) + "<br>" +
+          "<strong>Aktives Test-Ziel:</strong> " + escapeHtml(ziel);
+      } else {
+        pill.textContent = "NORMALMODUS";
+        pill.classList.add("live");
+        summary.innerHTML =
+          "<strong>Zuordnung:</strong> " + escapeHtml(plz + " " + ort) + " → <strong>" + escapeHtml(getAmtName()) + "</strong><br>" +
+          "<strong>Ziel-E-Mail:</strong> " + escapeHtml(getDefaultAmtEmail());
+      }
+
+      if (!document.getElementById("step-3").classList.contains("hidden")) {
+        renderEmailPreview();
+      }
+    }
+
+    function fillDemoGps() {
+      document.getElementById("standortInput").value = "Hauptstraße 12(Gehweg, ca. 52.0412° N, 8.7145° E)";
+    }
+
+    function applyDefaultHint() {
+      const kat = document.getElementById("kategorieSelect").value;
+      const desc = document.getElementById("beschreibungInput");
+      if (kat.includes("Hecke")) {
+        desc.value = "Gehweg durch überstehende Hecke stark eingeengt; Fußgänger und Kinderwagen müssen auf die Straße ausweichen.";
+      } else if (kat.includes("Mülltonne")) {
+        desc.value = "Mülltonne steht nach der Leerung dauerhaft auf dem Gehweg und versperrt den Durchgang.";
+      } else if (kat.includes("E-Scooter")) {
+        desc.value = "E-Scooter wurde quer auf dem Gehweg abgestellt und behindert den Fußverkehr.";
+      } else {
+        desc.value = "Hindernis im öffentlichen Bereich festgestellt; bitte um Prüfung durch das Ordnungsamt.";
+      }
+    }
+
+    function appendText(addition) {
+      const el = document.getElementById("beschreibungInput");
+      el.value = (el.value + addition).trim();
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      currentPhotoName = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        currentPhotoDataUrl = e.target.result;
+        document.getElementById("photoPreview").innerHTML =
+          '<img src="' + currentPhotoDataUrl + '" alt="Aufgenommenes Foto" />';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function useSamplePhoto() {
+      currentPhotoName = "beispiel-hecke-gehweg.svg";
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">' +
+        '<rect width="600" height="340" fill="#e2e8f0"/>' +
+        '<rect x="0" y="220" width="600" height="120" fill="#64748b"/>' +
+        '<line x1="0" y1="280" x2="600" y2="280" stroke="#f8fafc" stroke-width="6" stroke-dasharray="24 18"/>' +
+        '<rect x="0" y="165" width="600" height="55" fill="#cbd5e1"/>' +
+        '<path d="M0 40 Q180 20 340 95 Q390 145 355 195 Q220 205 0 185 Z" fill="#15803d"/>' +
+        '<path d="M0 70 Q150 65 280 120 Q320 155 290 185 Q160 190 0 175 Z" fill="#166534"/>' +
+        '<rect x="18" y="18" width="250" height="32" rx="8" fill="#0f172a" fill-opacity="0.78"/>' +
+        '<text x="30" y="39" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold">Beispiel: Hecke ragt in Gehweg</text>' +
+        '</svg>';
+      currentPhotoDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      document.getElementById("photoPreview").innerHTML =
+        '<img src="' + currentPhotoDataUrl + '" alt="Beispielfoto überstehende Hecke" />';
+    }
+
+    function goStep(stepNumber) {
+      [1, 2, 3].forEach((n) => {
+        document.getElementById("step-" + n).classList.toggle("hidden", n !== stepNumber);
+        document.querySelector('.step-tab[data-step="' + n + '"]').classList.toggle("active", n === stepNumber);
+      });
+      document.getElementById("sendStatus").style.display = "none";
+      if (stepNumber === 3) {
+        renderEmailPreview();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildEmailData() {
+      const plz = (document.getElementById("plzInput").value || "").trim() || "-----";
+      const ort = (document.getElementById("ortInput").value || "").trim() || "Ort nicht angegeben";
+      const isTest = document.getElementById("testModeCheckbox").checked;
+      const testEmail = (document.getElementById("testEmailInput").value || "").trim();
+      const recipient = isTest ? (testEmail || "deine-test-adresse@beispiel.de") : getDefaultAmtEmail();
+      const amtName = getAmtName();
+      const kategorie = document.getElementById("kategorieSelect").value;
+      const standort = (document.getElementById("standortInput").value || "").trim() || "Nicht angegeben";
+      const beschreibung = (document.getElementById("beschreibungInput").value || "").trim() || "Keine Beschreibung eingegeben.";
+      const zeitpunkt = new Date().toLocaleString("de-DE");
+
+      const prefix = isTest ? "[TEST] " : "";
+      const subject = prefix + "Bürgerhinweis (" + plz + " " + ort + "): " + kategorie;
+
+      const body =
+        (isTest ? "HINWEIS: Dies ist ein Testlauf aus dem BürgerHinweis-Prototyp.\n\n" : "") +
+        "Sehr geehrte Damen und Herren,\n\n" +
+        "über die BürgerHinweis-App wurde folgender Hinweis erfasst:\n\n" +
+        "• Zuständige Stelle: " + amtName + "\n" +
+        "• PLZ / Ort: " + plz + " " + ort + "\n" +
+        "• Kategorie: " + kategorie + "\n" +
+        "• Standort: " + standort + "\n" +
+        "• Erfasst am: " + zeitpunkt + "\n" +
+        "• Foto-Anhang: " + currentPhotoName + "\n\n" +
+        "Beschreibung:\n" + beschreibung + "\n\n" +
+        "Mit freundlichen Grüßen\n" +
+        "Ein Bürger / Eine Bürgerin";
+
+      return { recipient, amtName, isTest, subject, body };
+    }
+
+    function renderEmailPreview() {
+      const data = buildEmailData();
+      document.getElementById("mailMeta").innerHTML =
+        "<strong>An:</strong> " + escapeHtml(data.recipient) +
+        (data.isTest ? " <em>(Test-Umleitung für " + escapeHtml(data.amtName) + ")</em>" : "") + "<br>" +
+        "<strong>Betreff:</strong> " + escapeHtml(data.subject);
+      document.getElementById("mailBody").textContent = data.body;
+
+      const mailto =
+        "mailto:" + encodeURIComponent(data.recipient) +
+        "?subject=" + encodeURIComponent(data.subject) +
+        "&body=" + encodeURIComponent(data.body);
+      document.getElementById("mailtoLink").setAttribute("href", mailto);
+    }
+
+    function simulateSend() {
+      const data = buildEmailData();
+      const banner = document.getElementById("sendStatus");
+      banner.style.display = "block";
+      banner.textContent =
+        "Testlauf abgeschlossen: Die E-Mail mit Betreff „" + data.subject + "“ wurde für den Versand an " + data.recipient + " vorbereitet.";
+    }
+
+    function copyEmailText() {
+      const data = buildEmailData();
+      const fullText = "An: " + data.recipient + "\nBetreff: " + data.subject + "\n\n" + data.body;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(() => {
+          const banner = document.getElementById("sendStatus");
+          banner.style.display = "block";
+          banner.textContent = "E-Mail-Text wurde in die Zwischenablage kopiert.";
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    updateTarget();
+  </script>
+</body>
+</html>
